@@ -19,6 +19,14 @@ This file lists the notable changes to iotkit, newest first. It follows
 
 - The roadmap page.
 
+### Fixed
+
+- Saving a setting no longer erases and rewrites its whole 4 KB flash sector each time: the flash
+  wears less, and a power cut during a save no longer risks the other settings.
+- The LED strip of an ESP32-H2 no longer stops the firmware at boot: the setup asked the RMT
+  peripheral for a clock the H2 does not have. In a project you already have, replace
+  `Rate::from_mhz(80)` by `Rate::from_mhz(32)` where it sets up the LED.
+
 ## [0.5.1] - 2026-10-31
 
 Update if a Wi-Fi device sometimes fails to join its network, or a Thread device is slow to come

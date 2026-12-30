@@ -98,7 +98,7 @@ impl Bus {
                 "LEDC: `Ledc::new(p.LEDC)`, `timer::<LowSpeed>(Timer0)`, `channel(Channel0, {pin})`, `set_duty(percent)`"
             ),
             Bus::Rmt => format!(
-                "RMT: `Rmt::new(p.RMT, Rate::from_mhz(80)).unwrap().into_async()` (one per chip), its `channel1` on `{pin}`"
+                "RMT: `Rmt::new(p.RMT, Rate::from_mhz(80)).unwrap().into_async()` (one per chip; 32 on the ESP32-H2), its `channel1` on `{pin}`"
             ),
         }
     }

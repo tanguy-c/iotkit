@@ -18,8 +18,10 @@ type Led = RmtSmartLeds<'static, { buffer_size::<RGB8>(1) }, Async, RGB8, color_
 
 /// Starts it (from `main`).
 pub fn spawn_rgb(spawner: Spawner, rmt: RMT<'static>, pin: GPIO8<'static>) {
-    let rmt = Rmt::new(rmt, Rate::from_mhz(80)).unwrap().into_async();
-    let led = Led::new(WS2812_TIMING, rmt.channel0, pin, Rate::from_mhz(80)).unwrap();
+    // The ESP32-H2's RMT clock is 32 MHz.
+    let clock = Rate::from_mhz(if cfg!(feature = "esp32h2") { 32 } else { 80 });
+    let rmt = Rmt::new(rmt, clock).unwrap().into_async();
+    let led = Led::new(WS2812_TIMING, rmt.channel0, pin, clock).unwrap();
     spawner.spawn(led_task(led).unwrap());
 }
 
