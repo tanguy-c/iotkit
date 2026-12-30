@@ -640,7 +640,7 @@ impl<'m> FlashSink<'m> {
         let at = self.offset + self.written;
         with(|flash| {
             flash.erase(at, at + SECTOR as u32)?;
-            flash.write(at, &self.sector[..len])
+            flash.write_nor(at, &self.sector[..len])
         })
         .map_err(|e| {
             log::error!("ota: flash write at {at:#x} failed: {e:?}");

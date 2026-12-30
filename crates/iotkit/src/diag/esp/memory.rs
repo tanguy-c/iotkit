@@ -33,7 +33,11 @@ fn main_stack() -> (*mut u32, usize) {
 }
 
 /// Paints the main stack below the caller's frame; first thing in [`init!`](crate::init).
+///
+/// Never inlined: `here` would then be anywhere in the caller's frame, and the paint could cover
+/// the rest of it.
 #[doc(hidden)]
+#[inline(never)]
 pub fn paint_stack() {
     let (bottom, _) = main_stack();
     let here = 0u8;

@@ -89,7 +89,8 @@ impl NorFlash for SharedFlash {
     const ERASE_SIZE: usize = FlashStorage::ERASE_SIZE;
 
     fn write(&mut self, offset: u32, bytes: &[u8]) -> Result<(), Self::Error> {
-        with(|flash| flash.write(offset, bytes))
+        // Not `write`: it erases and rewrites the whole sector.
+        with(|flash| flash.write_nor(offset, bytes))
     }
 
     fn erase(&mut self, from: u32, to: u32) -> Result<(), Self::Error> {

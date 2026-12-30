@@ -389,6 +389,8 @@ fn led_rs(p: &Project) -> Option<String> {
         ]);
         uses.add(format!("esp_hal::peripherals::GPIO{pin}"));
         let task = if led { "led_task" } else { "status_task" };
+        // The RMT's source clock: 32 MHz on the ESP32-H2.
+        let mhz = if p.board.chip == "esp32h2" { 32 } else { 80 };
         let _ = write!(
             items,
             "
@@ -397,8 +399,8 @@ type Led = RmtSmartLeds<'static, {{ buffer_size::<RGB8>(1) }}, Async, RGB8, colo
 
 /// Starts it (from `main`).
 pub fn spawn_rgb(spawner: Spawner, rmt: RMT<'static>, pin: GPIO{pin}<'static>) {{
-    let rmt = Rmt::new(rmt, Rate::from_mhz(80)).unwrap().into_async();
-    let led = Led::new(WS2812_TIMING, rmt.channel0, pin, Rate::from_mhz(80)).unwrap();
+    let rmt = Rmt::new(rmt, Rate::from_mhz({mhz})).unwrap().into_async();
+    let led = Led::new(WS2812_TIMING, rmt.channel0, pin, Rate::from_mhz({mhz})).unwrap();
     spawner.spawn({task}(led).unwrap());
 }}
 "
